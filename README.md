@@ -23,8 +23,6 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 - **Bonus (Label vs. API Name):** Field Label is the human-readable name shown in the UI, while API Name is the internal identifier (suffixed with `__c` for custom fields/objects) used by formulas, flows, and code.
 - **Screenshots:** `day_02_job_opening.png`
 
-## Next
-- Day 3: Candidates and Applications.
 ## Day 3 — Candidates and Applications (Junction Object & Roll-Up Summary)
 - **What I built:**
   - Created custom object **Candidate** (`Candidate__c`) with **Candidate Name** (Text), Reports/Search enabled, custom tab, and fields: `Email__c` (Email), `Phone__c` (Phone), and `Total_Experience__c` (Number 2, 1).
@@ -35,6 +33,10 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 - **Biggest learning:** Master-Detail relationships enable native Roll-Up Summary fields and junction objects model many-to-many hiring workflows cleanly.
 - **Bonus (Account vs. Job Opening):** A Roll-Up Summary field cannot be created on Account for Job Openings because `Client__c` is a Lookup relationship, not a Master-Detail relationship.
 - **Screenshots:** `day03-qa-engineer-rollup.png`
+
+## Next
+- Day 4: Rules That Protect the Data.
+
 
 
 
