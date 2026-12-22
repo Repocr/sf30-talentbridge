@@ -34,9 +34,22 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 - **Bonus (Account vs. Job Opening):** A Roll-Up Summary field cannot be created on Account for Job Openings because `Client__c` is a Lookup relationship, not a Master-Detail relationship.
 - **Screenshots:** `day03-qa-engineer-rollup.png`
 
-## Next
+
 - Day 4: Rules That Protect the Data.
 
 
+## Day 4 — Rules That Protect the Data (Validation Rules & Cross-Object Formula)
+- **What I built:**
+  - Created Validation Rule `Experience_Not_Negative` on **Candidate** (`Total_Experience__c < 0`) with error message `"Experience cannot be negative."` on the **Total Experience** field.
+  - Created Validation Rule `Job_Must_Be_Open` on **Application** using `AND( ISNEW(), ISPICKVAL(Job_Opening_c__r.Status__c, "Closed") )` with error message `"This job is closed and cannot take new applications."`.
+  - Added cross-object Formula (Checkbox) field **Meets Experience** (`Meets_Experience__c`) on **Application**: `Candidate__r.Total_Experience__c >= Job_Opening_c__r.Min_Experience__c`.
+  - Verified all three Applications in the **All** list view: **Arjun Reddy** (`true`), **Priya Sharma** (`true`), and **Sneha Rao** (`false`).
+- **Problem & fix:** The formula editor rejected `Job_Opening__r` with a field-not-found error; checking **Fields & Relationships** on `Application` revealed the Master-Detail field API name was `Job_Opening_c__c`, so the correct relationship prefix is `Job_Opening_c__r`.
+- **Biggest learning:** Validation rules and cross-object formulas turn vague client complaints ("our data is messy") into automatic guardrails at the database level.
+- **Bonus (`ISNEW()`):** `ISNEW()` ensures the rule only blocks *new* applications on `Closed` job openings. Without it, closing a job that already has `Application` records would block future updates to those existing records (such as updating `Stage`).
+- **Screenshots:** `day04-meets-experience.png`
+
+## Next
+- Day 5.
 
 
