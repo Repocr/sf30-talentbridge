@@ -11,7 +11,7 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 - **Problem & fix:** The org initialized in Spanish, so "Sales" did not appear under that name in the App Launcher; switching the user language to English aligned all menus and objects with the guide.
 - **Biggest learning:** Standardizing workspace language and checking storage limits early prevents rework before building custom objects.
 - **Bonus (Storage):** Recruitment agencies accumulate CVs, attachments, and interview histories quickly, so archiving and duplicate controls matter.
-- **Screenshots:** `day01-company-info.png`, `day01-accounts-created.png.png`, `day01-storage-usage.png.png`
+- **Screenshots:** `day01-company-info.png`, `day01-accounts-created.png`, `day01-storage-usage.png`
 
 ## Day 2 — Job Openings (Custom Object & Lookup)
 - **What I built:**
@@ -25,3 +25,6 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 
 ## Next
 - Day 3: Candidates and Applications.
+
+
+
