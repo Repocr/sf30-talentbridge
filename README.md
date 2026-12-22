@@ -49,7 +49,21 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 - **Bonus (`ISNEW()`):** `ISNEW()` ensures the rule only blocks *new* applications on `Closed` job openings. Without it, closing a job that already has `Application` records would block future updates to those existing records (such as updating `Stage`).
 - **Screenshots:** `day04-meets-experience.png`
 
-## Next
+
 - Day 5.
+- ## Day 5 — Recruiters and Hiring Managers (Field-Level Security & Permission Sets)
+- **What I built:**
+  - Created a **Hiring Manager** user (`License: Salesforce`, `Profile: Standard User`).
+  - Configured Field-Level Security on `Application.Stage__c`: set **Visible** and **Read-Only** for **Standard User**.
+  - Created Permission Set **TB Hiring Manager** (`Read` on `Job Opening`, `Candidate`, and `Application`) and assigned it to **Hiring Manager**.
+  - Created Permission Set **TB Recruiter** (`License: --None--`; `Read`, `Create`, `Edit` on all three objects + **Edit Access** on `Application.Stage__c`), temporarily assigned it to **Hiring Manager** to verify `Stage` became editable, and removed it afterward so the user returned to read-only access.
+- **Problem & fix:** The `Login` link did not appear on the **Hiring Manager** user page, and `Salesforce` was not available as a standalone license when creating `TB Recruiter`; enabled **"Administrators Can Log in as Any User"** under **Setup → Login Access Policies** and selected `--None--` as the Permission Set license so it applies cleanly across matching user licenses.
+- **Biggest learning:** Layering permissions with Permission Sets lets admins grant targeted access to one user without modifying everyone's baseline Profile.
+- **Bonus (`Login Access Policies` & Permission Sets vs. Profiles):** Administrators enable impersonation in **Setup → Login Access Policies** (*Administrators Can Log in as Any User*). Companies prefer Permission Sets over creating many Profiles because Profiles establish a single baseline per role, while Permission Sets let you flexibly add specific privileges without cloning and maintaining dozens of redundant Profiles.
+- **Screenshots:** `day05-stage-readonly.png`, `day05-stage-editable.png`
+
+## Next
+- Day 6: Interview Reminders with Flow.
+
 
 
