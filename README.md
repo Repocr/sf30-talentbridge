@@ -25,6 +25,16 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 
 ## Next
 - Day 3: Candidates and Applications.
+## Day 3 — Candidates and Applications (Junction Object & Roll-Up Summary)
+- **What I built:**
+  - Created custom object **Candidate** (`Candidate__c`) with **Candidate Name** (Text), Reports/Search enabled, custom tab, and fields: `Email__c` (Email), `Phone__c` (Phone), and `Total_Experience__c` (Number 2, 1).
+  - Created junction object **Application** (`Application__c`) with Auto Number `APP-{0000}` (starting at `1`), Reports/Activities enabled, custom tab added to **Sales**, two Master-Detail relationships (`Job_Opening__c` and `Candidate__c`), and `Stage__c` (Picklist: `Applied`, `Screening`, `Interview`, `Offered`, `Hired`, `Rejected`; default `Applied`).
+  - Added Roll-Up Summary field `Applicant_Count__c` (**Applicant Count**, `COUNT` of **Applications**) on **Job Opening**.
+  - Created candidates **Priya Sharma** (3 yrs), **Arjun Reddy** (1.5 yrs), and **Sneha Rao** (0 yrs) plus three Applications (Priya → **Salesforce Developer**; Arjun → **QA Engineer**; Sneha → **QA Engineer**), verifying **QA Engineer** shows `Applicant Count = 2`.
+- **Problem & fix:** The **Applications** tab was not visible in **Sales** after creation, and the **Related List Label** initially defaulted to `Candidate`; fixed the label to `Applications` and added the tab via **App Manager → Navigation Items**.
+- **Biggest learning:** Master-Detail relationships enable native Roll-Up Summary fields and junction objects model many-to-many hiring workflows cleanly.
+- **Bonus (Account vs. Job Opening):** A Roll-Up Summary field cannot be created on Account for Job Openings because `Client__c` is a Lookup relationship, not a Master-Detail relationship.
+- **Screenshots:** `day03-qa-engineer-rollup.png`
 
 
 
