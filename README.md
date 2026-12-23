@@ -62,8 +62,45 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 - **Bonus (`Login Access Policies` & Permission Sets vs. Profiles):** Administrators enable impersonation in **Setup → Login Access Policies** (*Administrators Can Log in as Any User*). Companies prefer Permission Sets over creating many Profiles because Profiles establish a single baseline per role, while Permission Sets let you flexibly add specific privileges without cloning and maintaining dozens of redundant Profiles.
 - **Screenshots:** `day05-stage-readonly.png`, `day05-stage-editable.png`
 
-## Next
+
 - Day 6: Interview Reminders with Flow.
+- ## Day 6 — Record-Triggered Flow (`Interview Reminder`)
+
+**Objective:** Automate follow-up tasks whenever an `Application` moves to the **Interview** stage.
+
+### Flow Configuration
+- **Flow Label:** `Interview Reminder`
+- **Type:** Record-Triggered Flow (After-Save)
+- **Object:** `Application__c`
+- **Trigger:** A record is created or updated
+- **Entry Condition:** `Stage__c` Equals `Interview`
+- **When to Run:** Only when a record is updated to meet the condition requirements (prevents duplicate tasks on subsequent saves)
+
+### Formula Resource
+- **API Name:** `Due_In_Two_Days`
+- **Data Type:** Date
+- **Formula:** `TODAY() + 2`
+
+### Action — Create Records (`Task`)
+| Field | Value |
+| :--- | :--- |
+| `Subject` | `Schedule interview` |
+| `WhatId` (Related To ID) | `{!$Record.Id}` |
+| `Priority` | `High` |
+| `OwnerId` (Assigned To ID) | `{!$Record.Job_Opening_c__r.OwnerId}` |
+| `ActivityDate` (Due Date Only) | `{!Due_In_Two_Days}` |
+
+### Verification & Testing
+- Updated **APP-0003** (**Priya Sharma** — *Salesforce Developer*) to `Stage = Interview`.
+- Confirmed that the **Schedule interview** Task was created in **Activity → Upcoming & Overdue** with **High** priority and due date **Dec 25** (`TODAY() + 2`).
+- Re-saved the record without changes to verify **no duplicate task** was generated.
+- **Bonus / Debug:** Verified that records not meeting the entry condition (e.g., **Arjun Reddy** with `Stage = Applied`) do not trigger `Create Records`.
+
+### Screenshots
+![Day 6 Interview Reminder Task](screenshots/day06-interview-reminder-task.png)
+![Day 6 Flow Create Records](screenshots/day06-flow-create-records.png)
 
 
+## Next
+Day 7: Import Day: Your First Apex
 
