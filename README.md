@@ -105,3 +105,22 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 ## Next
 Day 7: Import Day: Your First Apex
 
+## Day 7 — First Apex DML, Partial Save & Incident Handling
+
+**Objective:** Import candidates via Apex Execute Anonymous, observe validation-rule rollback behavior, switch to partial saves, and reconcile bad data.
+
+### What Was Done
+- **Developer Console & Atomic DML:** Enabled **Web Console / Developer Console** and ran `insert people;` on 3 `Candidate__c` records (`Rahul Verma`, `Anita Das`, and `Kiran Kumar` with `Total_Experience__c = -1`). The batch failed with `FIELD_CUSTOM_VALIDATION_EXCEPTION: Experience cannot be negative.` (`Experience_Not_Negative`), rolling back all records.
+- **Partial Save & Related Records:** Replaced atomic `insert` with `Database.insert(people, false)` to log failed rows while saving valid candidates. Queried `Job_Opening_c__c` (`Salesforce Developer`) and created `Application__c` records for valid candidates (`2 applications created` in Debug Only log).
+- **Manual Remediation:** Added **Kiran Kumar** manually with `Total_Experience__c = 1` (`Stage = Applied`) and linked the application to **Salesforce Developer**, updating **Applicant Count** to **4** (including the pre-existing application).
+
+### Screenshots
+![Day 7 Apex Insert Error](screenshots/day07-apex-insert-error.png)
+![Day 7 Apex Debug Partial](screenshots/day07-apex-debug-partial.png)
+![Day 7 Job Opening Count](screenshots/day07-job-opening-count-3.png)
+
+## Next
+
+Day 8: Duplicate Candidates
+
+
