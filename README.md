@@ -99,6 +99,7 @@ Learning log for the **PermiesIntelli Salesforce 30-Day Challenge** (`#PermiesIn
 ### Screenshots
 ![Day 6 Interview Reminder Task](screenshots/day06-interview-reminder-task.png)
 ![Day 6 Flow Create Records](screenshots/day06-flow-create-records.png)
+![Day 6 Flow Debug Applied](screenshots/day06-flow-debug-applied.png)
 
 
 ## Next
